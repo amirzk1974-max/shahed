@@ -192,5 +192,37 @@ footer {
   © 2026 SHAHED
 </footer>
 <a href="https://t.me/SHAHED_Coin_Official" target="_blank" style="display:inline-block;background:#229ED9;color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin:20px;">🚀 Join SHAHED on Telegram</a>
+<div style="text-align:center;margin:25px;">
+<button id="phantomConnect" style="background:#AB9FF2;color:#111;padding:14px 28px;border:0;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer;">
+👻 Connect Phantom Wallet
+</button>
+<p id="phantomStatus" style="color:#D4AF37;margin-top:12px;">
+Wallet not connected
+</p>
+</div>
+
+<script>
+const button = document.getElementById("phantomConnect");
+const status = document.getElementById("phantomStatus");
+
+button.addEventListener("click", async () => {
+try {
+const provider = window.phantom?.solana || window.solana;
+
+if (!provider || !provider.isPhantom) {
+status.textContent = "Please open this site in Phantom browser.";
+return;
+}
+
+const response = await provider.connect();
+const address = response.publicKey.toString();
+
+status.textContent = "Connected: " + address;
+button.textContent = "✓ Phantom Connected";
+} catch (error) {
+status.textContent = "Connection cancelled or failed.";
+}
+});
+</script>
 </body>
 </html>
